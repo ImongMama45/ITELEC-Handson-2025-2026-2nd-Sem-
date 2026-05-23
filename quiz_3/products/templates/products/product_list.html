@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Product Display</title>
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f0f4f8;
+      color: #1e293b;
+      min-height: 100vh;
+      padding: 2rem 1rem;
+    }
+
+    /* ── Page wrapper ── */
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      letter-spacing: -0.5px;
+    }
+
+    .header p {
+      margin-top: .4rem;
+      color: #64748b;
+      font-size: .95rem;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: .8rem;
+      background: #1e3a8a;
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 600;
+      padding: .25rem .75rem;
+      border-radius: 999px;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+
+    /* ── Product grid ── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* ── Product card ── */
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.5rem 1.25rem 1.25rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,.07);
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      gap: .6rem;
+      transition: transform .15s, box-shadow .15s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(30,58,138,.12);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    .card-name {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .card-price {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .card-info {
+      font-size: .8rem;
+      color: #94a3b8;
+      border-top: 1px solid #f1f5f9;
+      padding-top: .6rem;
+      font-style: italic;
+    }
+
+    /* ── Empty state ── */
+    .empty {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: #94a3b8;
+    }
+
+    .empty p { margin-top: .5rem; font-size: .9rem; }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center;
+      margin-top: 3rem;
+      font-size: .8rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Header -->
+    <div class="header">
+      <h1> Online Product Display</h1>
+      <p>Browse our available products below</p>
+      <span class="badge">{{ products|length }} product{{ products|length|pluralize }} found</span>
+    </div>
+
+    <!-- Product Grid -->
+    {% if products %}
+      <div class="product-grid">
+        {% for product in products %}
+          <div class="card">
+            <div class="card-name">{{ product.name }}</div>
+            <div class="card-price">₱{{ product.price|floatformat:0 }}</div>
+            <div class="card-info">{{ product.product_info }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty">
+        <p>No products yet. Add some via the Django shell!</p>
+      </div>
+    {% endif %}
+
+    <div class="footer">
+      Online Product Display System &mdash; Django
+    </div>
+
+  </div>
+</body>
+</html>
